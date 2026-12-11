@@ -147,6 +147,25 @@ GOOGLE_MAPS_API_KEY=your-google-maps-server-key
 NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your-google-maps-browser-key
 ```
 
+#### Free No-Credit-Card AI Option (Optional)
+
+The backend uses the official OpenAI SDK and also supports an optional `OPENAI_BASE_URL` for free-tier OpenAI-compatible endpoints (no credit card required for testing):
+
+- **Google AI Studio (Gemini Free Tier)**: Get a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and set:
+  ```env
+  OPENAI_API_KEY=your-google-ai-studio-key
+  OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+  OPENAI_MODEL=gemini-2.5-flash
+  ```
+- **Groq (Free Tier)**: Get a free key at [console.groq.com/keys](https://console.groq.com/keys) and set:
+  ```env
+  OPENAI_API_KEY=your-groq-key
+  OPENAI_BASE_URL=https://api.groq.com/openai/v1
+  OPENAI_MODEL=llama-3.3-70b-versatile
+  ```
+
+If Google Maps keys are not configured yet, the Interactive Map automatically shows a free OpenStreetMap preview centered via Open-Meteo geocoding (while clearly indicating that live Google Places verification is inactive).
+
 > **Security Note:** Never commit `.env` or `.env.local` to GitHub. `OPENAI_API_KEY` and `GOOGLE_MAPS_API_KEY` are read **only** on the server.
 
 ### 4. Google Cloud API Configuration

@@ -237,24 +237,43 @@ export function InteractiveMap({
       </div>
 
       {!isBrowserKeyConfigured ? (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-            <div>
-              <h3 className="font-bold">
-                Interactive Google Map requires a browser Maps key
-              </h3>
-              <p className="mt-1 text-amber-800">
-                Add{" "}
-                <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">
-                  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
-                </code>{" "}
-                (with Maps JavaScript API enabled and HTTP referrer restrictions)
-                to render the live embedded map. You can still explore every
-                recommended location directly on Google Maps below.
-              </p>
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+              <div>
+                <h3 className="font-bold">
+                  Showing OpenStreetMap Preview (Google Maps JS key not configured)
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-amber-800">
+                  Add{" "}
+                  <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">
+                    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+                  </code>{" "}
+                  for full Google Maps custom markers and route polylines. You
+                  can still explore the area below or open any stop directly in
+                  Google Maps.
+                </p>
+              </div>
             </div>
           </div>
+
+          {destinationCoordinates && (
+            <div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-card">
+              <iframe
+                title={`OpenStreetMap preview for ${destination}`}
+                className="h-[420px] w-full border-0"
+                loading="lazy"
+                src={`https://www.openstreetmap.org/export/embed.html?bbox=${
+                  destinationCoordinates.lng - 0.12
+                }%2C${destinationCoordinates.lat - 0.08}%2C${
+                  destinationCoordinates.lng + 0.12
+                }%2C${destinationCoordinates.lat + 0.08}&layer=mapnik&marker=${
+                  destinationCoordinates.lat
+                }%2C${destinationCoordinates.lng}`}
+              />
+            </div>
+          )}
         </div>
       ) : mapError ? (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">

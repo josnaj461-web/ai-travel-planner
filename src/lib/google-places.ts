@@ -110,6 +110,31 @@ export async function lookupDestinationCoordinates(
   if (typeof loc?.latitude === "number" && typeof loc?.longitude === "number") {
     return { lat: loc.latitude, lng: loc.longitude };
   }
+
+  // Free no-key fallback (Open-Meteo Geocoding) when Google Places is unconfigured
+  try {
+    const cityOnly = destination.split(",")[0]?.trim() || destination;
+    const res = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+        cityOnly
+      )}&count=1&language=en&format=json`,
+      { signal: AbortSignal.timeout(5000) }
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      results?: { latitude?: number; longitude?: number }[];
+    };
+    const first = data.results?.[0];
+    if (
+      typeof first?.latitude === "number" &&
+      typeof first?.longitude === "number"
+    ) {
+      return { lat: first.latitude, lng: first.longitude };
+    }
+  } catch {
+    // Ignore fallback geocoding failures
+  }
+
   return null;
 }
 

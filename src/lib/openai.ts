@@ -8,13 +8,19 @@ import {
 import type { TripRequest } from "@/types/trip";
 
 function createOpenAIClient(): { client: OpenAI; model: string } {
-  const { apiKey, model, isConfigured } = getOpenAIConfig();
+  const { apiKey, baseURL, model, isConfigured } = getOpenAIConfig();
   if (!isConfigured) {
     throw new Error(
       "OPENAI_API_KEY is not configured on the server. Add it to .env.local to generate AI travel plans."
     );
   }
-  return { client: new OpenAI({ apiKey }), model };
+  return {
+    client: new OpenAI({
+      apiKey,
+      ...(baseURL ? { baseURL } : {}),
+    }),
+    model,
+  };
 }
 
 function buildTripPrompt(
