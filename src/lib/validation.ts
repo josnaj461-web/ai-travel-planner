@@ -155,6 +155,68 @@ export const assistantRequestSchema = z.object({
   }),
 });
 
+function normalizePlaceCategory(
+  val: unknown
+): "attraction" | "restaurant" | "hidden_gem" {
+  const s = String(val ?? "").toLowerCase().trim();
+  if (
+    s.includes("rest") ||
+    s.includes("food") ||
+    s.includes("cafe") ||
+    s.includes("din")
+  ) {
+    return "restaurant";
+  }
+  if (s.includes("hidden") || s.includes("gem") || s.includes("secret")) {
+    return "hidden_gem";
+  }
+  return "attraction";
+}
+
+function normalizeTimeSlot(val: unknown): "Morning" | "Afternoon" | "Evening" {
+  const s = String(val ?? "").toLowerCase().trim();
+  if (s.includes("after") || s.includes("noon") || s.includes("lunch")) {
+    return "Afternoon";
+  }
+  if (s.includes("even") || s.includes("night") || s.includes("dinner")) {
+    return "Evening";
+  }
+  return "Morning";
+}
+
+function normalizeStopCategory(
+  val: unknown
+): "sightseeing" | "food" | "activity" | "transport" {
+  const s = String(val ?? "").toLowerCase().trim();
+  if (
+    s.includes("food") ||
+    s.includes("rest") ||
+    s.includes("din") ||
+    s.includes("cafe") ||
+    s.includes("meal")
+  ) {
+    return "food";
+  }
+  if (
+    s.includes("trans") ||
+    s.includes("travel") ||
+    s.includes("flight") ||
+    s.includes("train")
+  ) {
+    return "transport";
+  }
+  if (
+    s.includes("act") ||
+    s.includes("advent") ||
+    s.includes("shop") ||
+    s.includes("well") ||
+    s.includes("market")
+  ) {
+    return "activity";
+  }
+  return "sightseeing";
+}
+
 /**
  * Schema for structured JSON output returned by OpenAI.
  * Note: OpenAI is explicitly instructed NOT to fabricate ratings, addresses, or hours.
@@ -163,7 +225,7 @@ export const aiGeneratedTripSchema = z.object({
   overview: z.object({
     summary: z.string(),
     bestTimeNote: z.string(),
-    localTransportTips: z.array(z.string()).min(2),
+    localTransportTips: z.array(z.string()).min(1),
     accommodationAreas: z
       .array(
         z.object({
@@ -172,21 +234,24 @@ export const aiGeneratedTripSchema = z.object({
           priceRangeEstimate: z.string(),
         })
       )
-      .min(2),
-    localFoodMustTries: z.array(z.string()).min(3),
-    packingAndTravelTips: z.array(z.string()).min(3),
+      .min(1),
+    localFoodMustTries: z.array(z.string()).min(1),
+    packingAndTravelTips: z.array(z.string()).min(1),
   }),
   recommendedPlaces: z
     .array(
       z.object({
         name: z.string(),
-        category: z.enum(["attraction", "restaurant", "hidden_gem"]),
+        category: z.preprocess(
+          normalizePlaceCategory,
+          z.enum(["attraction", "restaurant", "hidden_gem"])
+        ),
         description: z.string(),
         searchQuery: z.string(),
         approxCost: z.number().nonnegative(),
       })
     )
-    .min(4),
+    .min(1),
   itinerary: z
     .array(
       z.object({
@@ -197,17 +262,23 @@ export const aiGeneratedTripSchema = z.object({
         stops: z
           .array(
             z.object({
-              timeSlot: z.enum(["Morning", "Afternoon", "Evening"]),
+              timeSlot: z.preprocess(
+                normalizeTimeSlot,
+                z.enum(["Morning", "Afternoon", "Evening"])
+              ),
               title: z.string(),
               placeName: z.string(),
               description: z.string(),
               estimatedDuration: z.string(),
               estimatedCost: z.number().nonnegative(),
-              category: z.enum(["sightseeing", "food", "activity", "transport"]),
+              category: z.preprocess(
+                normalizeStopCategory,
+                z.enum(["sightseeing", "food", "activity", "transport"])
+              ),
               estimatedTravelMinutesToNext: z.number().nonnegative().nullable(),
             })
           )
-          .min(2),
+          .min(1),
         recommendedRestaurants: z.array(z.string()),
       })
     )
@@ -223,7 +294,7 @@ export const aiGeneratedTripSchema = z.object({
     sightseeingNotes: z.string(),
     shoppingMiscTotal: z.number().nonnegative(),
     shoppingMiscNotes: z.string(),
-    savingSuggestions: z.array(z.string()).min(2),
+    savingSuggestions: z.array(z.string()).min(1),
   }),
 });
 

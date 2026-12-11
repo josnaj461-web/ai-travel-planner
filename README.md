@@ -155,7 +155,7 @@ The backend uses the official OpenAI SDK and also supports an optional `OPENAI_B
   ```env
   OPENAI_API_KEY=your-google-ai-studio-key
   OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
-  OPENAI_MODEL=gemini-2.5-flash
+  OPENAI_MODEL=gemini-flash-lite-latest
   ```
 - **Groq (Free Tier)**: Get a free key at [console.groq.com/keys](https://console.groq.com/keys) and set:
   ```env
