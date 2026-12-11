@@ -219,3 +219,12 @@ npm run build
 - Collaborative trip editing with shareable read-only links.
 - Flight & hotel price API integration for live booking comparisons.
 - Multi-city route optimization and calendar (`.ics`) export.
+
+---
+
+## Author & Version
+
+- **Author:** Josna John ([@josnaj461-web](https://github.com/josnaj461-web))
+- **Version:** `0.1.0`
+- **Live Website:** [https://ai-travel-planner-theta-five.vercel.app](https://ai-travel-planner-theta-five.vercel.app)
+- **GitHub Repository:** [https://github.com/josnaj461-web/ai-travel-planner](https://github.com/josnaj461-web/ai-travel-planner)
